@@ -69,29 +69,23 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="bar">
-    <div class="brand-group">
-      <a class="wordmark" href="https://mooofna.github.io/">Maurice Heide</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <a class="name" href={resolve('/')} aria-current={page.route.id === '/' ? 'page' : undefined}
-        >Turing machines</a
+<header class="site-header mh-header has-project">
+  <div class="mh-bar">
+    <div class="mh-brand">
+      <a class="mh-wordmark" href="https://mooofna.github.io/">Maurice Heide</a>
+      <span class="mh-sep" aria-hidden="true">/</span>
+      <a
+        class="mh-project"
+        href={resolve('/')}
+        aria-current={page.route.id === '/' ? 'page' : undefined}>Turing machines</a
       >
     </div>
-    <nav aria-label="Main">
-      <ul>
-        {#each links as link (link.label)}
-          <li>
-            <a href={link.href} aria-current={current(link)}>{link.label}</a>
-          </li>
-        {/each}
-        <li>
-          <a href="https://github.com/mooofna/turing-machines">Code</a>
-        </li>
-        <li>
-          <ThemeToggle />
-        </li>
-      </ul>
+    <nav class="mh-nav" aria-label="Main">
+      {#each links as link (link.label)}
+        <a href={link.href} aria-current={current(link)}>{link.label}</a>
+      {/each}
+      <a href="https://github.com/mooofna/turing-machines">Code</a>
+      <ThemeToggle />
     </nav>
   </div>
 </header>
@@ -123,119 +117,6 @@
 </footer>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--bg);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: var(--header-height, 54px);
-    padding-inline: var(--header-gutter, clamp(1rem, 2.5vw, 1.75rem));
-  }
-
-  .brand-group {
-    display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
-    min-width: 0;
-  }
-
-  .wordmark {
-    font-family: var(--font-sans);
-    font-size: 0.84375rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 160ms ease;
-    view-transition-name: site-wordmark;
-  }
-
-  .wordmark:hover {
-    color: var(--text);
-  }
-
-  .sep {
-    color: var(--rule-hover);
-    font-size: var(--header-link-size, 0.90625rem);
-    user-select: none;
-  }
-
-  .name {
-    font-family: var(--font-serif);
-    font-size: 1.06rem;
-    font-weight: 500;
-    color: var(--text);
-    text-decoration: none;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-  }
-
-  .name:hover {
-    color: var(--accent);
-  }
-
-  ul {
-    display: flex;
-    align-items: center;
-    gap: var(--header-nav-gap, clamp(0.9rem, 0.55rem + 1.2vw, 1.65rem));
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  nav a {
-    font-family: var(--font-sans);
-    font-size: var(--header-link-size, 0.90625rem);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--fg-secondary);
-    text-decoration: none;
-    padding-block: 0.25rem;
-    white-space: nowrap;
-    transition: color 160ms ease;
-  }
-
-  nav a:hover {
-    color: var(--text);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-
-  nav a[aria-current] {
-    color: var(--text);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: var(--accent);
-  }
-
-  /* Narrow viewports: brand on line 1, navigation scrolling cleanly on line 2. */
-  @media (max-width: 47.99rem) {
-    .bar {
-      flex-wrap: wrap;
-      padding-block: 0.45rem;
-      gap: 0.3rem 1rem;
-    }
-
-    nav {
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-  }
-
   main:focus {
     outline: none;
   }

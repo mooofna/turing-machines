@@ -33,7 +33,7 @@
   const next = $derived(theme === 'dark' ? 'light' : 'dark');
 </script>
 
-<button class="theme" type="button" onclick={toggle} aria-label={`Switch to the ${next} theme`}>
+<button class="mh-theme" type="button" onclick={toggle} aria-label={`Switch to the ${next} theme`}>
   <span class="visually-hidden">{next === 'dark' ? 'Dark' : 'Light'}</span>
   {#if theme === 'dark'}
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
@@ -52,28 +52,3 @@
     >
   {/if}
 </button>
-
-<style>
-  .theme {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border-radius: 50%;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition:
-      color 150ms ease,
-      background-color 150ms ease;
-    view-transition-name: site-theme-toggle;
-  }
-
-  .theme:hover {
-    color: var(--text);
-    background: var(--hover-bg);
-  }
-</style>
