@@ -70,7 +70,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="page bar">
+  <div class="bar">
     <div class="brand-group">
       <a class="wordmark" href="https://mooofna.github.io/">Maurice Heide</a>
       <span class="sep" aria-hidden="true">/</span>
@@ -85,11 +85,14 @@
             <a href={link.href} aria-current={current(link)}>{link.label}</a>
           </li>
         {/each}
+        <li>
+          <a href="https://github.com/mooofna/turing-machines">Code</a>
+        </li>
+        <li>
+          <ThemeToggle />
+        </li>
       </ul>
     </nav>
-    <div class="tools">
-      <ThemeToggle />
-    </div>
   </div>
 </header>
 
@@ -121,21 +124,26 @@
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
     border-bottom: 1px solid var(--rule);
   }
 
   .bar {
     display: flex;
     align-items: center;
-    gap: var(--space-2) clamp(1rem, 0.6rem + 1.4vw, 2rem);
+    justify-content: space-between;
+    gap: 1rem;
     min-height: var(--header-height, 54px);
+    padding-inline: var(--header-gutter, clamp(1rem, 2.5vw, 1.75rem));
   }
 
   .brand-group {
     display: flex;
     align-items: baseline;
     gap: 0.65rem;
-    margin-right: auto;
     min-width: 0;
   }
 
@@ -149,6 +157,7 @@
     text-decoration: none;
     white-space: nowrap;
     transition: color 160ms ease;
+    view-transition-name: site-wordmark;
   }
 
   .wordmark:hover {
@@ -156,14 +165,14 @@
   }
 
   .sep {
-    color: var(--rule-strong);
-    font-size: var(--text-sm);
+    color: var(--rule-hover);
+    font-size: var(--header-link-size, 0.90625rem);
     user-select: none;
   }
 
   .name {
     font-family: var(--font-serif);
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 500;
     color: var(--text);
     text-decoration: none;
@@ -178,72 +187,52 @@
   ul {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+    gap: var(--header-nav-gap, clamp(0.9rem, 0.55rem + 1.2vw, 1.65rem));
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   nav a {
-    position: relative;
-    display: inline-block;
-    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    font-size: var(--header-link-size, 0.90625rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
     color: var(--fg-secondary);
     text-decoration: none;
-    padding-block: 0.35rem;
+    padding-block: 0.25rem;
     white-space: nowrap;
+    transition: color 160ms ease;
   }
 
-  nav a:hover,
+  nav a:hover {
+    color: var(--text);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+
   nav a[aria-current] {
     color: var(--text);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--accent);
   }
 
-  nav a[aria-current]::after,
-  nav a:hover::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1.5px;
-    background: var(--accent);
-  }
-
-  .tools {
-    display: flex;
-    align-items: center;
-  }
-
-  /* Phones: brand and theme on the first line, the navigation on the second. */
+  /* Narrow viewports: brand on line 1, navigation scrolling cleanly on line 2. */
   @media (max-width: 47.99rem) {
     .bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        'name tools'
-        'nav nav';
-      row-gap: 0;
-      padding-top: 0.5rem;
-    }
-
-    .brand-group {
-      grid-area: name;
-      margin-right: 0;
-    }
-
-    .tools {
-      grid-area: tools;
+      flex-wrap: wrap;
+      padding-block: 0.45rem;
+      gap: 0.3rem 1rem;
     }
 
     nav {
-      grid-area: nav;
-    }
-
-    ul {
-      flex-wrap: wrap;
-      gap: 0.25rem 1.25rem;
-      padding-block: 0.25rem 0.4rem;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
   }
 
