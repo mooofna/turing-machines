@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0](https://github.com/mooofna/turing-machines/compare/v1.0.0...v1.1.0) (2026-12-20)
+
+
+### Features
+
+* **web:** add Open Graph metadata and a preview image for link previews ([3ee7199](https://github.com/mooofna/turing-machines/commit/3ee71999705692f357928b54c32f3ee14716d5dc))
+* **web:** adopt canonical px-locked shared header from theme.css ([09b978b](https://github.com/mooofna/turing-machines/commit/09b978b23bd0758a3778548094ddd76b282f1b83))
+* **web:** align full-width header, Code link and view-transition names with homepage ([78360b3](https://github.com/mooofna/turing-machines/commit/78360b3060fd0ddff76e069101fa3670a85e3043))
+
+
+### Bug Fixes
+
+* **security:** update serde_json to 1.0.157 and align theme and favicon ([b0ed7ae](https://github.com/mooofna/turing-machines/commit/b0ed7ae0dbc980d8c5bbad9ad98ecd9bf902f056))
+
 ## 1.0.0 (2026-10-15)
 
 
