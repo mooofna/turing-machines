@@ -71,9 +71,13 @@
 
 <header class="site-header">
   <div class="page bar">
-    <a class="name" href={resolve('/')} aria-current={page.route.id === '/' ? 'page' : undefined}
-      >Turing machines</a
-    >
+    <div class="brand-group">
+      <a class="wordmark" href="https://mooofna.github.io/">Maurice Heide</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a class="name" href={resolve('/')} aria-current={page.route.id === '/' ? 'page' : undefined}
+        >Turing machines</a
+      >
+    </div>
     <nav aria-label="Main">
       <ul>
         {#each links as link (link.label)}
@@ -84,7 +88,6 @@
       </ul>
     </nav>
     <div class="tools">
-      <a class="author" href="https://mooofna.github.io/">Maurice Heide</a>
       <ThemeToggle />
     </div>
   </div>
@@ -125,14 +128,51 @@
     display: flex;
     align-items: center;
     gap: var(--space-2) clamp(1rem, 0.6rem + 1.4vw, 2rem);
-    min-height: 3.75rem;
+    min-height: var(--header-height, 54px);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .wordmark {
+    font-family: var(--font-sans);
+    font-size: 0.84375rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 160ms ease;
+  }
+
+  .wordmark:hover {
+    color: var(--text);
+  }
+
+  .sep {
+    color: var(--rule-strong);
+    font-size: var(--text-sm);
+    user-select: none;
   }
 
   .name {
-    margin-right: auto;
-    font-weight: 650;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: var(--text);
     text-decoration: none;
     white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .name:hover {
+    color: var(--accent);
   }
 
   ul {
@@ -144,15 +184,19 @@
     list-style: none;
   }
 
-  nav a,
-  .author {
+  nav a {
     position: relative;
     display: inline-block;
     font-size: var(--text-sm);
-    color: var(--text);
+    color: var(--fg-secondary);
     text-decoration: none;
     padding-block: 0.35rem;
     white-space: nowrap;
+  }
+
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--text);
   }
 
   nav a[aria-current]::after,
@@ -162,36 +206,17 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2px;
+    height: 1.5px;
     background: var(--accent);
   }
 
   .tools {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
   }
 
-  /* The author's name, separated from the site navigation by a hairline. */
-  .author {
-    color: var(--muted);
-    padding-left: clamp(1rem, 0.6rem + 1.4vw, 2rem);
-    border-left: 1px solid var(--rule);
-    line-height: 1.2;
-  }
-
-  .author:hover {
-    color: var(--text);
-  }
-
-  @media (max-width: 63.99rem) {
-    .author {
-      display: none;
-    }
-  }
-
-  /* Phones: name and theme on the first line, the navigation on the second. */
-  @media (max-width: 39.99rem) {
+  /* Phones: brand and theme on the first line, the navigation on the second. */
+  @media (max-width: 47.99rem) {
     .bar {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -199,11 +224,12 @@
         'name tools'
         'nav nav';
       row-gap: 0;
-      padding-top: 0.6rem;
+      padding-top: 0.5rem;
     }
 
-    .name {
+    .brand-group {
       grid-area: name;
+      margin-right: 0;
     }
 
     .tools {
@@ -217,7 +243,7 @@
     ul {
       flex-wrap: wrap;
       gap: 0.25rem 1.25rem;
-      padding-block: 0.25rem 0.35rem;
+      padding-block: 0.25rem 0.4rem;
     }
   }
 

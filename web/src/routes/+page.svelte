@@ -167,20 +167,23 @@
   }
 
   h1 {
+    font-family: var(--font-serif);
     font-size: var(--text-display);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-left: -0.03em;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    margin-left: -0.02em;
   }
 
   .lede {
     max-width: 34rem;
     margin: var(--space-3) 0 0;
-    color: var(--text);
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--fg-secondary);
     font-size: var(--text-lg);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    line-height: 1.38;
+    letter-spacing: -0.005em;
   }
 
   .note {
@@ -205,6 +208,10 @@
     grid-column: 9 / span 4;
     grid-row: 1 / span 2;
     margin: 0;
+  }
+
+  .hero .plate {
+    view-transition-name: demo-turing-machines;
   }
 
   .waiting {

@@ -10,20 +10,48 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 
-:root {
-  color-scheme: light dark;
+@view-transition {
+  navigation: auto;
+}
 
+::view-transition-group(*) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer fallback {
+  :root {
+    color-scheme: light dark;
+
+    --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+    --font-sans:
+      'Schibsted Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    --header-height: 54px;
+    --bg: light-dark(#ffffff, #0e0e0e);
+    --surface: light-dark(#f5f5f3, #171716);
+    --fg: light-dark(#282828, #eaeae6);
+    --fg-secondary: light-dark(#474440, #c4c4be);
+    --muted: light-dark(#666663, #9a9a95);
+    --rule: light-dark(rgba(40, 40, 40, 0.11), rgba(255, 255, 255, 0.11));
+    --rule-hover: light-dark(rgba(40, 40, 40, 0.22), rgba(255, 255, 255, 0.22));
+    --hover-bg: light-dark(rgba(40, 40, 40, 0.03), rgba(255, 255, 255, 0.035));
+    --accent: light-dark(#215caf, #7ba7f0);
+    --accent-ink: light-dark(#ffffff, #0e0e0e);
+    --plate: #ffffff;
+  }
+}
+
+:root {
   /* Type */
-  --font-sans:
-    'Schibsted Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
   --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
   --text-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
   --text-display: clamp(2.5rem, 1.25rem + 3.6vw, 4.5rem);
-  --leading: 1.55;
+  --leading: 1.58;
 
   /* Grid */
   --page: 76rem;
@@ -36,16 +64,10 @@
   --space-5: 4rem;
   --space-6: 6rem;
 
-  /* Colour */
-  --bg: light-dark(#ffffff, #0e0e0e);
-  --text: light-dark(#111111, #f1f1f1);
-  --muted: light-dark(#5f5f5f, #a0a0a0);
-  --rule-strong: light-dark(#111111, #f1f1f1);
-  --rule: light-dark(#e4e4e4, #2a2a2a);
-  /* ETH blue in the light theme, a lighter blue on dark backgrounds. */
-  --accent: light-dark(#215caf, #7ba7f0);
-  --on-accent: light-dark(#ffffff, #0e0e0e);
-  --plate: #ffffff;
+  /* Semantic aliases onto central mooofna.github.io tokens */
+  --text: var(--fg);
+  --rule-strong: light-dark(rgba(40, 40, 40, 0.25), rgba(255, 255, 255, 0.24));
+  --on-accent: var(--accent-ink);
 }
 
 :root[data-theme='light'] {
@@ -87,12 +109,20 @@ main {
 }
 
 h1,
-h2,
-h3 {
+h2 {
   margin: 0;
-  font-weight: 650;
+  font-family: var(--font-serif);
+  font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.15;
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -295,7 +325,9 @@ textarea {
 .lede {
   max-width: var(--measure);
   margin: 0;
-  color: var(--muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--fg-secondary);
 }
 
 /* Square buttons with a hairline border; the primary action is filled with the accent. */
